@@ -30,8 +30,8 @@ The associated pcolors from the solo T data for each mooring from September to O
 
 <br><br>
 <figure>
-  <img src="/_figures/mooringLinear_soloT_movie_SepOct_lowres.mov" alt="Description of image">
-  <figcaption class="fig-caption">Figure 2. LoveJoy north pcolor of temperature in the water column from September to October. The contours show the depths of each sensor over time. Areas between the sensors are linearly interpolated. </figcaption>
+  <img src="/_figures/LJN_SepOct_soloTs" alt="Description of image">
+  <figcaption class="fig-caption">Figure 2. LoveJoy north pcolor of temperature in the water column from September to October. The contours show the depths of each sensor over time. Areas between the sensors are linearly interpolated. Shown are 1-minute averages of temperature and depth. </figcaption>
 </figure>
 <br><br>
 
