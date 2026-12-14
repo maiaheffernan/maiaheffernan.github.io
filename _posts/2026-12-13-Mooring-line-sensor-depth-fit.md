@@ -40,6 +40,8 @@ The associated pcolors from the solo T data for each mooring from September to O
 </figure>
 <br><br>
 
+Note that for the LoveJoy mooring there was a lot of extra line at the bottom of the mooring between the final solo T and then the Concerto/TODO sensor that was a meter above the bed. That is why we are seeing the large gap between the final solo T and the bottom of the water column.
+
 <br><br>
 <figure>
   <img src="/_figures/LJS_SepOct_soloTs.png" alt="Description of image">
@@ -91,6 +93,12 @@ Here is how the measured depth values line up with the modeled depth values for 
   <figcaption class="fig-caption">Figure 7. Linear fit assessment of depth readings from pressure sensors for the months September to October. </figcaption>
 </figure>
 <br><br>
+
+
+
+## So how does this compare to the other fits? 
+
+Below are the plots from the exponential fit for the solo T sensors. 
 
 
 
