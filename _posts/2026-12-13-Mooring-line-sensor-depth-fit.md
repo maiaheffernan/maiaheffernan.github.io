@@ -146,23 +146,17 @@ $$H(t) = D_0 + \eta(t)$$
 
 $H$ is interpolated from the Duo timestamps onto each sensor's own timestamps.
 
-#### 2. Line angle
+#### 2. Line angle (moving with tide level)
 
-**Moving angle** (`theta_deg = []`): the float holds the top of the line at the surface, so the line spans the water above the anchor:
+Substituting $\cos\theta = (H - h_A)/L$:
 
-$$\cos\theta(t) = \min\!\left(\max\!\left(\frac{H(t) - h_A}{L},\ 0\right),\ 1\right)$$
+$$h_j = h_A + \left(1 - \frac{s_j}{L}\right)(H - h_A)
 
-The clamp keeps $\cos\theta$ in $[0, 1]$:
-- If $H - h_A \ge L$, then $\cos\theta = 1$: the line stands vertical and the float sits below the surface.
-- If $H \le h_A$, then $\cos\theta = 0$: the line lies flat.
+\qquadd_j = \frac{s_j}{L}\,(H - h_A)$$
 
-**Fixed angle** (`theta_deg` = a number):
+So each sensor's depth is a fixed fraction, $s_j / L$, of the water column above the anchor. Every sensor rises and falls with the tide in proportion to how far down the line it sits.
 
-$$\cos\theta = \cos\theta_0$$
 
-In both cases:
-
-$$\sin\theta = \sqrt{1 - \cos^2\theta}$$
 
 #### 3. Sensor position
 
@@ -182,13 +176,6 @@ Horizontal distance from the anchor (used only in the movies):
 
 $$x_j(t) = a_j \sin\theta(t)$$
 
-#### Simplified form (moving angle, unclamped)
-
-Substituting $\cos\theta = (H - h_A)/L$:
-
-$$h_j = h_A + \left(1 - \frac{s_j}{L}\right)(H - h_A)\qquadd_j = \frac{s_j}{L}\,(H - h_A)$$
-
-So each sensor's depth is a fixed fraction, $s_j / L$, of the water column above the anchor. Every sensor rises and falls with the tide in proportion to how far down the line it sits.
 
 #### 4. Checking the model against pressure sensors
 
