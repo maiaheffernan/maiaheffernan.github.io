@@ -19,6 +19,22 @@ I made a linear fit for each mooring by calculating the simple trig to determine
 Below is a movie showing the depths of the solo T sensors as the tidal height changes. Their circles are colored by temperature. *Note that this is only for September to October.* Below that is a pcolor for each mooring showing the time series of water column temperature based on these sensors. 
 
 
+<br><br>
+<figure>
+  <img src="/_figures/mooringLinear_soloT_movie_SepOct_lowres.mov" alt="Description of image">
+  <figcaption class="fig-caption">Figure 1. Movie of the solo T temperature sensors for each mooring location based on the linear fit. They circles indicating each sensor are colored by the temperature they were reading at a given time. This movie only shows the positions/readings every 30 minutes for the month of Sep-Oct. </figcaption>
+</figure>
+<br><br>
+
+The associated pcolors from the solo T data for each mooring from September to October. The plots show 1-minute samples.
+
+<br><br>
+<figure>
+  <img src="/_figures/mooringLinear_soloT_movie_SepOct_lowres.mov" alt="Description of image">
+  <figcaption class="fig-caption">Figure 2. LoveJoy north pcolor of temperature in the water column from September to October. The contours show the depths of each sensor over time. Areas between the sensors are linearly interpolated. </figcaption>
+</figure>
+<br><br>
+
 
 
 
@@ -27,3 +43,107 @@ Below is a movie showing the depths of the solo T sensors as the tidal height ch
 
 U.S. Integrated Ocean Observing System. (2021). Manual for real-time quality control of water level data: A guide to quality control and quality assurance of water level observations (Version 2.1). [https://doi.org/10.25923/vpsx-dc82]
 
+
+
+## Math description of how the linear fit works 
+
+#### Inputs
+
+| Symbol | Code | Meaning |
+|---|---|---|
+| $p(t)$ | `tideP` | Depth measured by the Duo at InnerNorth (sn240150) [m] |
+| $D_0$ | `depth_at_datum` | Water depth at the mooring when $\eta = 0$ [m] |
+| $L$ | `L` | Line length, anchor attachment to float [m] |
+| $h_A$ | `anchor_height` | Height of the line's bottom end above the seabed [m] |
+| $s_j$ | `s(j)` | Distance of sensor $j$ from the **top** of the line (float) [m] |
+| $\theta_0$ | `theta_deg` | Optional fixed angle from vertical [deg] |
+
+#### 1. Tide and water depth
+
+The tide is the Duo record with its mean removed:
+
+$$\eta(t) = p(t) - \overline{p}$$
+
+Water depth at each mooring is its datum depth plus the tide:
+
+$$H(t) = D_0 + \eta(t)$$
+
+$H$ is interpolated from the Duo timestamps onto each sensor's own timestamps.
+
+#### 2. Line angle
+
+**Moving angle** (`theta_deg = []`): the float holds the top of the line at the surface, so the line spans the water above the anchor:
+
+$$\cos\theta(t) = \min\!\left(\max\!\left(\frac{H(t) - h_A}{L},\ 0\right),\ 1\right)$$
+
+The clamp keeps $\cos\theta$ in $[0, 1]$:
+- If $H - h_A \ge L$, then $\cos\theta = 1$: the line stands vertical and the float sits below the surface.
+- If $H \le h_A$, then $\cos\theta = 0$: the line lies flat.
+
+**Fixed angle** (`theta_deg` = a number):
+
+$$\cos\theta = \cos\theta_0$$
+
+In both cases:
+
+$$\sin\theta = \sqrt{1 - \cos^2\theta}$$
+
+#### 3. Sensor position
+
+Distance of sensor $j$ along the line from the anchor:
+
+$$a_j = L - s_j$$
+
+Height above bottom:
+
+$$h_j(t) = h_A + a_j \cos\theta(t)$$
+
+Depth below the surface:
+
+$$d_j(t) = H(t) - h_j(t)$$
+
+Horizontal distance from the anchor (used only in the movies):
+
+$$x_j(t) = a_j \sin\theta(t)$$
+
+#### Simplified form (moving angle, unclamped)
+
+Substituting $\cos\theta = (H - h_A)/L$:
+
+$$h_j = h_A + \left(1 - \frac{s_j}{L}\right)(H - h_A)\qquadd_j = \frac{s_j}{L}\,(H - h_A)$$
+
+So each sensor's depth is a fixed fraction, $s_j / L$, of the water column above the anchor. Every sensor rises and falls with the tide in proportion to how far down the line it sits.
+
+#### 4. Checking the model against pressure sensors
+
+For each reference sensor with known $s$, the modeled depth $d^{\text{mod}}$ is computed as above and compared with its measured depth $d^{\text{meas}}$. Only times inside the plot window where both values are finite are used ($N$ samples):
+
+$$
+\text{RMSE} = \sqrt{\frac{1}{N}\sum_{i=1}^{N}\left(d^{\text{mod}}_i - d^{\text{meas}}_i\right)^2}
+$$
+
+$$
+\text{bias} = \frac{1}{N}\sum_{i=1}^{N}\left(d^{\text{mod}}_i - d^{\text{meas}}_i\right)
+$$
+
+A positive bias means the model puts the sensor too deep.
+
+#### 5. Measured position (pressure-sensor movie)
+
+Measured height above bottom:
+
+$$
+y^{\text{meas}} = H - d^{\text{meas}}
+$$
+
+Horizontal position, assuming a straight line of length $a$ from the anchor:
+
+$$
+x^{\text{meas}} = \sqrt{\max\!\left(a^2 - (y^{\text{meas}} - h_A)^2,\ 0\right)}
+$$
+
+The error shown on each frame is in height, model minus measured:
+
+$$
+\Delta = y^{\text{meas}} - y^{\text{mod}} = d^{\text{mod}} - d^{\text{meas}}
+$$
