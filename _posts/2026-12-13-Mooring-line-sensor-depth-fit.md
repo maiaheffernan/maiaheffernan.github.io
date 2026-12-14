@@ -21,10 +21,15 @@ Below is a movie showing the depths of the solo T sensors as the tidal height ch
 
 <br><br>
 <figure>
-  <img src="/_figures/mooringLinear_soloT_movie_SepOct_lowres.mov" alt="Description of image">
+  <video controls width="100%" preload="metadata">
+    <source src="/_figures/mooringLinear_soloT_movie_SepOct_lowres.mp4" type="video/mp4">
+    Your browser can't play this video.
+    <a href="/_figures/mooringLinear_soloT_movie_SepOct_lowres.mp4">Download it here.</a>
+  </video>
   <figcaption class="fig-caption">Figure 1. Movie of the solo T temperature sensors for each mooring location based on the linear fit. They circles indicating each sensor are colored by the temperature they were reading at a given time. This movie only shows the positions/readings every 30 minutes for the month of Sep-Oct. </figcaption>
 </figure>
 <br><br>
+
 
 The associated pcolors from the solo T data for each mooring from September to October. The plots show 1-minute samples.
 
@@ -32,6 +37,58 @@ The associated pcolors from the solo T data for each mooring from September to O
 <figure>
   <img src="/_figures/LJN_SepOct_soloTs.png" alt="Description of image">
   <figcaption class="fig-caption">Figure 2. LoveJoy north pcolor of temperature in the water column from September to October. The contours show the depths of each sensor over time. Areas between the sensors are linearly interpolated. Shown are 1-minute averages of temperature and depth. </figcaption>
+</figure>
+<br><br>
+
+<br><br>
+<figure>
+  <img src="/_figures/LJS_SepOct_soloTs.png" alt="Description of image">
+  <figcaption class="fig-caption">Figure 3. LoveJoy south pcolor of temperature in the water column from September to October. The contours show the depths of each sensor over time. Areas between the sensors are linearly interpolated. Shown are 1-minute averages of temperature and depth. </figcaption>
+</figure>
+<br><br>
+
+<br><br>
+<figure>
+  <img src="/_figures/InnerN_SepOct_soloTs.png" alt="Description of image">
+  <figcaption class="fig-caption">Figure 4. Inner north pcolor of temperature in the water column from September to October. The contours show the depths of each sensor over time. Areas between the sensors are linearly interpolated. Shown are 1-minute averages of temperature and depth. </figcaption>
+</figure>
+<br><br>
+
+<br><br>
+<figure>
+  <img src="/_figures/InnerS_SepOct_soloTs.png" alt="Description of image">
+  <figcaption class="fig-caption">Figure 5. Inner north pcolor of temperature in the water column from September to October. The contours show the depths of each sensor over time. Areas between the sensors are linearly interpolated. Shown are 1-minute averages of temperature and depth. </figcaption>
+</figure>
+<br><br>
+
+#### Pressure sensors
+
+I also tested this fit with the values from the pressure sensors. Unsurprisingly the Duo data did not do so well. This is being de-spiked as you read this (or is hopefully already done). The YSI measurements are actually pretty close to what is modeled, but this actually makes a bit of sense because the YSIs are higher up on the mooring line (closer to the surface). The fit is really driven by the tidal height in time, and as we can see from the soloT plots, the sensors that are higher up in the water column have a more drastic/clear tidal movement. So, it makes sense that the modeled and measured YSI sensors line up better than the Duos which are farther down the mooring line.
+
+Note I used the converted "depth" value for both the YSIs and the Duos so that it is more of a 1:1 comparison with the depths calculated for the linear fit. 
+
+Here a visual representation of how well the pressure sensors fit at any given time. Note that this is for a sub-section of September to October because GitHub could not handle the size of the full file. 
+
+
+<br><br>
+<figure>
+  <video controls width="100%" preload="metadata">
+    <source src="/_figures/mooringLinear_pressureSensor_movie_SepOct_trimmed_lowres.mp4" type="video/mp4">
+    Your browser can't play this video.
+    <a href="/_figures/mooringLinear_pressureSensor_movie_SepOct_trimmed_lowres.mp4">Download it here.</a>
+  </video>
+  <figcaption class="fig-caption">Figure 6. Movie of the pressure sensors for each mooring location based on the linear fit. This movie only shows the positions/readings every 30 minutes for the month of October beginning on October 4. The upper panel shows the pressure reading of each sensor in time as well as the tidal extent. </figcaption>
+</figure>
+<br><br>
+
+
+
+Here is how the measured depth values line up with the modeled depth values for the pressure sensors. This gives the RMSE for each sensor over this entire month.
+
+<br><br>
+<figure>
+  <img src="/_figures/ModeledvMeasured_pressSensorsNOdespike_SepOct.png" alt="Description of image">
+  <figcaption class="fig-caption">Figure 7. Linear fit assessment of depth readings from pressure sensors for the months September to October. </figcaption>
 </figure>
 <br><br>
 
