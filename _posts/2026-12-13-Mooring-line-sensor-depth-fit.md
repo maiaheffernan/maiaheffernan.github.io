@@ -150,9 +150,7 @@ $H$ is interpolated from the Duo timestamps onto each sensor's own timestamps.
 
 Substituting $\cos\theta = (H - h_A)/L$:
 
-$$h_j = h_A + \left(1 - \frac{s_j}{L}\right)(H - h_A)
-
-\qquadd_j = \frac{s_j}{L}\,(H - h_A)$$
+$$h_j = h_A + \left(1 - \frac{s_j}{L}\right)(H - h_A) \qquadd_j = \frac{s_j}{L}\,(H - h_A)$$
 
 So each sensor's depth is a fixed fraction, $s_j / L$, of the water column above the anchor. Every sensor rises and falls with the tide in proportion to how far down the line it sits.
 
