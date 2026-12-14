@@ -79,13 +79,13 @@ Here a visual representation of how well the pressure sensors fit at any given t
     Your browser can't play this video.
     <a href="/_figures/mooringLinear_pressureSensor_movie_SepOct_trimmed_lowres.mp4">Download it here.</a>
   </video>
-  <figcaption class="fig-caption">Figure 6. Movie of the pressure sensors for each mooring location based on the linear fit. This movie only shows the positions/readings every 30 minutes for the month of October beginning on October 4. The upper panel shows the pressure reading of each sensor in time as well as the tidal extent. </figcaption>
+  <figcaption class="fig-caption">Figure 6. Movie of the pressure sensors for each mooring location based on the linear fit. This movie only shows the positions/readings every 30 minutes for the month of October beginning on October 4. The upper panel shows the pressure reading of each sensor in time. </figcaption>
 </figure>
 <br><br>
 
 
 
-Here is how the measured depth values line up with the modeled depth values for the pressure sensors. This gives the RMSE for each sensor over this entire month.
+Here is how the measured depth values line up with the modeled depth values for the pressure sensors. This gives the RMSE for each sensor over this entire month. NOTE that this is for the sensors DEPTH BELOW SURFACE, so the persistent negative bias means that the sensors were measuring deeper depths than what was modeled. So the model places them higher in the water column than they actually are. So, if you are confused as to why this shows a negative bias by the video above shows that the measured depths are lower in the water column than the modeled line this is why. 
 
 <br><br>
 <figure>
