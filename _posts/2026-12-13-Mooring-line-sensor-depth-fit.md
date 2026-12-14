@@ -199,7 +199,7 @@ $$
 Horizontal position, assuming a straight line of length $a$ from the anchor:
 
 $$
-x^{\text{meas}} = \sqrt{\max\!\left(a^2 - (y^{\text{meas}} - h_A)^2,\ 0\right)}
+x^{\text{meas}} = \sqrt{\max\left(a^2 - (y^{\text{meas}} - h_A)^2,\ 0\right)}
 $$
 
 The error shown on each frame is in height, model minus measured:
