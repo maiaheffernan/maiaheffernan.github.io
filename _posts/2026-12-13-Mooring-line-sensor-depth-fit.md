@@ -98,7 +98,20 @@ Here is how the measured depth values line up with the modeled depth values for 
 
 ## So how does this compare to the other fits? 
 
-Below are the plots from the exponential fit for the solo T sensors. 
+Below are the plots from the exponential fit for the soloT sensors. We can see that the SWIFT outages obviously affect the data, but also there are a lot of spiky measurements, which are obviously not real. This is from the model and Alex and I talked about this a couple weeks ago, but since then I have put my focus on the linear fit. 
+
+
+<br><br>
+<figure>
+  <img src="/_figures/soloT_pcolor_afterFit.png" alt="Description of image">
+  <figcaption class="fig-caption">Figure 8. Exponential fit of the soloT sensors over time for September to October. </figcaption>
+</figure>
+<br><br>
+
+
+Even though this fit does not look the best, we can see that the general patterns of temperature between this fit and the linear fit are similar. Note that the color scales are different, so it is a bit hard to distinguish this, but the shapes of the temperature intrusions are similar. I would say that the linear fit might push those intrusions deeper into the water column, which could be an issue. For the time being, however, I think it gives a good approximation of the temperature patterns. 
+
+
 
 
 
